@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/teacher_dashboard.css' %}">
+</head>
+<body>
+
+    <header class="main-header">
+
+        <div class="header-left">
+            <h1 class="logo-title">INSTRUCTOR DASHBOARD</h1>
+        </div>
+
+            <a href="{% url 'home' %}"> Home</a>
+
+
+        <div class="header-right">
+            <div class="profile-container">
+                <div class="user-details">
+                    <span class="welcome-text">welcome <strong>{{ username }}</strong></span>
+                    <span class="instructor-id">Instructor ID: {{ instructor_id }}</span>
+                </div>
+
+                <div class="avatar-circle">
+                    <div class="user-icon-head"></div>
+                    <div class="user-icon-body"></div>
+                </div>
+
+                <div class="dropdown-arrow"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+                <a href="{% url 'add_course' %}" class="menu-item active-btn">
+                    <span class="menu-icon">+</span>
+                    <span class="menu-text">Add Course</span>
+                </a>
+
+                <a href="{% url 'view_courses' %}" class="menu-item">
+                    <span class="menu-icon">☰</span>
+                    <span class="menu-text">View Courses</span>
+                </a>
+
+                <a href="{% url 'upload_material' %}" class="menu-item">
+                    <span class="menu-icon">⇪</span>
+                    <span class="menu-text">Upload Study Material</span>
+                </a>
+
+                <a href="{% url 'create_assignment' %}" class="menu-item">
+                    <span class="menu-icon">📄</span>
+                    <span class="menu-text">Create Assignment</span>
+                </a>
+
+                <a href="{% url 'create_exam' %}" class="menu-item">
+                    <span class="menu-icon">📝</span>
+                    <span class="menu-text">Create Exam</span>
+                </a>
+
+                <a href="{% url 'view_students' %}" class="menu-item">
+                    <span class="menu-icon">👥</span>
+                    <span class="menu-text">View Students</span>
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="{% url 'grading_hub' %}" class="menu-item">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Grading Hub</span>
+                </a>
+
+                <a href="{% url 'calendar' %}" class="menu-item">
+                    <span class="menu-icon">📅</span>
+                    <span class="menu-text">Calendar</span>
+                </a>
+
+            </nav>
+        </aside>
+
+        <main class="content-panel">
+            <h2 class="panel-title">Dashboard</h2>
+            <div class="placeholder-card">
+                <p>Sidebar navigation successfully attached. The layout is now ready for dashboard widget grid cards.</p>
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>

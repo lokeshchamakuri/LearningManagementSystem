@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+
+<center>
+
+<h2>Registration Form</h2>
+
+{% if message %}
+<h3 style="color:green;">{{ message }}</h3>
+{% endif %}
+
+<form method="POST" autocomplete="off">
+
+{% csrf_token %}
+<label>Firstname:</label>
+<center><input type="text" name="firstname" placeholder="First Name" autocomplete="off" required></center>
+<br>
+<label>Lastname:</label>
+<center><input type="text" name="lastname" placeholder="Last Name" autocomplete="off"></center>
+<br>
+<label>Username:</label>
+<center><input type="text" name="username" placeholder="Username" autocomplete="off" required></center>
+<br>
+<label>Email:</label>
+    <center><input type="email" name="email" placeholder="Email" autocomplete="off"></center>
+<br>
+<label>Phone Number :</label><br>
+<center><input type="text" name="phone_number" autocomplete="off"></center>
+<br>
+<label>Password:</label>
+    <center><input type="password" name="password" placeholder="Password" autocomplete="off" required></center>
+<br>
+<label>Role :</label><br>
+<input type="radio" name="role" value="student" onclick="showFields()" required> Student
+<input type="radio" name="role" value="instructor" onclick="showFields()"> Teacher
+<br><br>
+
+<label>Gender :</label><br>
+<input type="radio" name="gender" value="Male" required> Male
+<input type="radio" name="gender" value="Female"> Female
+<input type="radio" name="gender" value="Other"> Other
+<br><br>
+
+<div id="instructor_fields" style="display:none;">
+
+<label>Qualification :</label><br>
+<input type="text" name="qualification">
+<br><br>
+
+<label>Experience :</label><br>
+<input type="number" name="experience">
+<br><br>
+
+</div>
+
+<button type="submit">Register</button>
+
+</form>
+</center>
+
+</body>
+</html>
+<script src="{% static 'js/script.js' %}"></script>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study World - Learn. Grow. Succeed.</title>
+
+    {% load static %}
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="{% static 'images/project_log.png' %}" alt="Study World Logo">
+            <div class="logo-text">
+                <h2>Study World</h2>
+                <p>Learn. Grow. Succeed.</p>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{% url 'home' %}" class="active">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'view_courses' %}">Courses</a></li>
+                <li><a href="{% url 'features' %}">Features</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-button-group">
+            <a href="{% url 'login' %}" class="shin-btn btn-login-sky">
+                <span class="btn-shine"></span>
+                <span class="btn-content">Login <i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+            </a>
+
+            <a href="{% url 'register' %}" class="shin-btn btn-register-indigo">
+                <span class="btn-shine"></span>
+                <span class="btn-content">Create Account <i class="fa-solid fa-user" aria-hidden="true"></i></span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge"><i class="fa-solid fa-star"></i> Top Rated LMS Platform</span>
+                    <h1>Unlock Your Potential with <span>World-Class</span> Learning</h1>
+                    <p>Master new skills, earn industry-recognized certifications, and advance your career with expert-led online courses.</p>
+                    <div class="hero-actions">
+                        <a href="{% url 'view_courses' %}" class="btn btn-primary">Explore Courses <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="{% url 'register' %}" class="btn btn-secondary">Get Started Free</a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+
+                    <img src="{% static 'images/background.png' %}" alt="Students learning online">
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter Section -->
+        <section class="stats-section">
+            <div class="container stats-grid">
+                <div class="stat-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>15,000+</h3>
+                    <p>Active Students</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-book-open"></i>
+                    <h3>250+</h3>
+                    <p>Expert Courses</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <h3>80+</h3>
+                    <p>Instructors</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-award"></i>
+                    <h3>99%</h3>
+                    <p>Completion Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Courses Section -->
+        <section class="featured-courses">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Explore Popular Courses</h2>
+                    <p>Pick from our top-rated tracks and start learning today.</p>
+                </div>
+
+                <div class="course-grid">
+                    {% if courses %}
+                        {% for course in courses %}
+                            <div class="course-card">
+                                <div class="course-img">
+                                    <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}">
+                                    <span class="course-category">{{ course.category }}</span>
+                                </div>
+                                <div class="course-content">
+                                    <h3>{{ course.title }}</h3>
+                                    <p>{{ course.description|truncatewords:15 }}</p>
+                                    <div class="course-meta">
+                                        <span><i class="fa-regular fa-clock"></i> {{ course.duration }}</span>
+                                        <span><i class="fa-solid fa-star"></i> {{ course.rating|default:"4.8" }}</span>
+                                    </div>
+                                    <div class="course-footer">
+                                        <span class="price">${{ course.price }}</span>
+                                        <a href="{% url 'view_courses' %}" class="btn-link">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Static Fallback Cards if Django Context is Empty -->
+                        <div class="course-card">
+                            <div class="course-img">
+                                <img src="{% static 'images/python_course.png' %}" alt="Python Course">
+                                <span class="course-category">Development</span>
+                            </div>
+                            <div class="course-content">
+                                <h3>Full-Stack Web Development with Python</h3>
+                                <p>Master Django, HTML, CSS, and JavaScript from scratch.</p>
+                                <div class="course-meta">
+                                    <span><i class="fa-regular fa-clock"></i> 12 Weeks</span>
+                                    <span><i class="fa-solid fa-star"></i> 4.9</span>
+                                </div>
+                                <div class="course-footer">
+                                    <span class="price">$49.99</span>
+                                    <a href="{% url 'view_courses' %}" class="btn-link">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-img">
+                                <img src="{% static 'images/data_science_courses.png' %}" alt="Data Science Course">
+                                <span class="course-category">Data Science</span>
+                            </div>
+                            <div class="course-content">
+                                <h3>Data Science & Machine Learning Bootcamp</h3>
+                                <p>Learn Python, Pandas, Matplotlib, and Scikit-Learn with real projects.</p>
+                                <div class="course-meta">
+                                    <span><i class="fa-regular fa-clock"></i> 10 Weeks</span>
+                                    <span><i class="fa-solid fa-star"></i> 4.8</span>
+                                </div>
+                                <div class="course-footer">
+                                    <span class="price">$59.99</span>
+                                    <a href="{% url 'view_courses' %}" class="btn-link">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-img">
+                                <img src="{% static 'images/uiux.png' %}" alt="UI/UX Course">
+                                <span class="course-category">Design</span>
+                            </div>
+                            <div class="course-content">
+                                <h3>UI/UX Design Essentials with Figma</h3>
+                                <p>Design high-converting web and mobile user interfaces from scratch.</p>
+                                <div class="course-meta">
+                                    <span><i class="fa-regular fa-clock"></i> 6 Weeks</span>
+                                    <span><i class="fa-solid fa-star"></i> 4.7</span>
+                                </div>
+                                <div class="course-footer">
+                                    <span class="price">$39.99</span>
+                                    <a href="{% url 'view_courses' %}" class="btn-link">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us / Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Learn with Study World?</h2>
+                    <p>Designed to give you an interactive, flexible, and career-focused experience.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <h3>Learn at Your Own Pace</h3>
+                        <p>Access lifetime content, video lectures, and practical exercises anywhere, anytime.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <h3>Expert Instructors</h3>
+                        <p>Learn directly from industry professionals who bring real-world knowledge.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-certificate"></i>
+                        <h3>Verified Certificates</h3>
+                        <p>Earn certificates upon completion to showcase your achievements on LinkedIn.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo">
+                    <img src="{% static 'images/logo.png' %}" alt="Study World Logo">
+                    <h3>Study World</h3>
+                </div>
+                <p>Empowering learners worldwide with accessible, high-quality, project-based education.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'view_courses' %}">All Courses</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Data Science</a></li>
+                    <li><a href="#">Graphic Design</a></li>
+                    <li><a href="#">Digital Marketing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} Study World. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

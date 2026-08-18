@@ -1,0 +1,368 @@
+/* ==========================================================================
+   STUDENT DASHBOARD - MODERN SaaS THEME
+   ========================================================================== */
+
+/* --- CSS Variables & Design System --- */
+:root {
+  /* Color Palette */
+  --primary-color: #4f46e5;       /* Modern Indigo */
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+  --bg-main: #f8fafc;             /* Slate 50 */
+  --bg-surface: #ffffff;
+  --bg-sidebar: #0f172a;         /* Deep Slate/Navy */
+
+  /* Text Colors */
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --text-sidebar: #cbd5e1;
+  --text-sidebar-active: #ffffff;
+
+  /* UI Accents & Shadows */
+  --border-color: #e2e8f0;
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+  --header-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --active-glow: rgba(79, 70, 229, 0.15);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Transitions */
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Core Reset & Fonts --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  font-color:white;
+  background:white;
+}
+
+/* ==========================================================================
+   HEADER SECTION
+   ========================================================================== */
+
+.main-header {
+  height: 70px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--header-shadow);
+}
+
+/* Header Left: Dashboard Title */
+.header-left h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--primary-color), #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Header Right: User Info & Avatar */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.header-right:hover {
+  background-color: var(--bg-main);
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.welcome-text {
+  font-size: 0.875rem;
+  color: var(--text-dark);
+}
+
+.welcome-text strong {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.student-id {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Custom CSS Avatar Icon */
+.avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), #6366f1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-icon-head {
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+}
+
+.user-icon-body {
+  width: 26px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 12px 12px 0 0;
+  position: absolute;
+  bottom: -2px;
+}
+
+/* Dropdown Arrow */
+.dropdown-arrow {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--text-muted);
+  transition: var(--transition-fast);
+}
+
+.header-right:hover .dropdown-arrow {
+  transform: translateY(2px);
+  border-top-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   DASHBOARD LAYOUT & SIDEBAR
+   ========================================================================== */
+
+.dashboard-container {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 70px);
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-sidebar);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+}
+
+/* Navigation Menu Items */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-sidebar);
+  font-size: 0.925rem;
+  font-weight: 500;
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.menu-icon {
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-item:hover {
+  color: var(--text-sidebar-active);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(4px);
+}
+
+/* Active State */
+.menu-item.active {
+  color: #ffffff;
+  background: var(--primary-color);
+  box-shadow: 0 4px 15px var(--active-glow);
+  font-weight: 600;
+}
+
+.menu-item.active::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 20%;
+  height: 60%;
+  width: 4px;
+  background-color: #ffffff;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Sidebar Divider */
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 1rem 0;
+}
+
+/* Logout Specific Styling */
+.menu-item.logout {
+  margin-top: auto;
+  color: #f87171; /* Soft red */
+}
+
+.menu-item.logout:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+/* ==========================================================================
+   MAIN CONTENT AREA
+   ========================================================================== */
+
+.content-panel {
+  flex: 1;
+  padding: 2.5rem;
+  background-color: var(--bg-main);
+  overflow-y: auto;
+}
+
+.panel-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+/* Card Styling */
+.placeholder-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.placeholder-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), #818cf8);
+}
+
+.placeholder-card p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE & TABLET)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 0.75rem 1rem;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .menu-item {
+    white-space: nowrap;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .menu-item.active::before {
+    display: none;
+  }
+
+  .sidebar-divider {
+    width: 1px;
+    height: auto;
+    margin: 0 0.5rem;
+  }
+
+  .menu-item.logout {
+    margin-top: 0;
+  }
+
+  .content-panel {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-header {
+    padding: 0 1rem;
+  }
+
+  .student-id {
+    display: none;
+  }
+
+  .header-left h1 {
+    font-size: 0.95rem;
+  }
+}

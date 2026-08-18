@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Available Courses</title>
+  <link rel="stylesheet" href="{% static 'css/view_courses.css' %}">
+</head>
+<body>
+
+  <div class="page-container">
+
+    <!-- Top Bar Header -->
+    <header class="header-section">
+       <a href="{% url 'home' %}"> Home</a>
+      <div class="header-title">
+
+        <h1>Available Courses</h1>
+        <p>Explore all active learning programs, modules, and study resources.</p>
+      </div>
+
+    </header>
+
+    <!-- Courses Listing -->
+    {% if courses %}
+      <div class="courses-grid">
+        {% for course in courses %}
+          <div class="course-card">
+
+            <!-- Card Header Meta -->
+            <div class="card-meta">
+              <span class="badge-id">ID #{{ course.course_id }}</span>
+              {% if course.duration %}
+                <span class="meta-duration">⏱ {{ course.duration }}</span>
+              {% endif %}
+            </div>
+
+            <!-- Course Title -->
+            <h2 class="course-title">{{ course.course_name }}</h2>
+
+            <!-- Course Description -->
+            {% if course.description %}
+              <p class="course-description">{{ course.description|truncatewords:20 }}</p>
+            {% else %}
+              <p class="course-description empty-desc">No description available for this course.</p>
+            {% endif %}
+
+            <!-- Structure Details -->
+            <div class="card-details">
+              {% if course.module_name %}
+                <div class="detail-row">
+                  <span class="detail-label">Module:</span>
+                  <span class="detail-value">{{ course.module_name }}</span>
+                </div>
+              {% endif %}
+
+              {% if course.lesson_name %}
+                <div class="detail-row">
+                  <span class="detail-label">Lesson:</span>
+                  <span class="detail-value">{{ course.lesson_name }}</span>
+                </div>
+              {% endif %}
+
+              {% if course.enrollment_date %}
+                <div class="detail-row">
+                  <span class="detail-label">Enrolled:</span>
+                  <span class="detail-value">{{ course.enrollment_date }}</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Card Actions Footer -->
+            <div class="card-footer">
+              {% if course.video_link %}
+                <a href="{{ course.video_link }}" target="_blank" class="btn-watch">
+                  ▶ Watch Video
+                </a>
+              {% endif %}
+
+              {% if course.study_material %}
+                <span class="material-attachment" title="{{ course.study_material }}">
+                  📄 Material Attached
+                </span>
+              {% endif %}
+            </div>
+
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <!-- Empty State when Database Has 0 Records -->
+      <div class="empty-courses-wrapper">
+        <div class="empty-icon">📚</div>
+        <h3>No Courses Available</h3>
+        <p>There are no courses listed yet. Click below to add the first course.</p>
+
+      </div>
+    {% endif %}
+
+  </div>
+
+</body>
+</html>

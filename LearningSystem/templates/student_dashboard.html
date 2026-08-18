@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/student_dashboard.css' %}"/v1>
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="main-header">
+
+    <div class="header-left">
+
+        <h1>STUDENT DASHBOARD</h1>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <div class="user-details">
+
+            <span class="welcome-text">
+                Welcome <strong>{{ username }}</strong>
+            </span>
+
+            <span class="student-id">
+                Student ID: {{ student_id }}
+            </span>
+
+        </div>
+
+
+        <!-- User Avatar -->
+
+        <div class="avatar-circle">
+
+            <div class="user-icon-head"></div>
+
+            <div class="user-icon-body"></div>
+
+        </div>
+
+
+        <!-- Dropdown Arrow -->
+
+        <div class="dropdown-arrow"></div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= DASHBOARD LAYOUT ================= -->
+
+<div class="dashboard-container">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <nav class="sidebar-menu">
+
+
+            <!-- Dashboard -->
+
+            <a href="#" class="menu-item active">
+
+                <span class="menu-icon">🏠</span>
+
+                <span class="menu-text">
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <!-- My Courses -->
+
+<a href="{% url 'my_courses' %}" class="menu-item">
+    <span class="menu-icon">📚</span>
+    <span class="menu-text">My Courses</span>
+
+</a>
+
+            <!-- Assignments -->
+
+<a href="{% url 'student_assignments' %}" class="menu-item">
+    <span class="menu-icon">📄</span>
+    <span class="menu-text">Assignments</span>
+</a>
+
+
+            <!-- Exams -->
+
+<a href="{% url 'student_exams' %}" class="menu-item">
+    <span class="menu-icon">📝</span>
+    <span class="menu-text">Exams</span>
+</a>
+
+
+            <!-- Results -->
+
+<a href="{% url 'student_results' %}" class="menu-item">
+    <span class="menu-icon">📊</span>
+    <span class="menu-text">My Results</span>
+</a>
+
+
+            <!-- Study Materials -->
+
+<a href="{% url 'student_materials' %}" class="menu-item">
+    <span class="menu-icon">📖</span>
+    <span class="menu-text">Study Materials</span>
+</a>
+
+            <!-- Calendar -->
+
+<a href="{% url 'calendar' %}" class="menu-item">
+    <span class="menu-icon">📅</span>
+    <span class="menu-text">Calendar</span>
+</a>
+
+
+            <!-- Divider -->
+
+            <div class="sidebar-divider"></div>
+
+
+            <!-- Profile -->
+
+<a href="{% url 'my_profile' %}" class="menu-item">
+    <span class="menu-icon">👤</span>
+    <span class="menu-text">My Profile</span>
+</a>
+
+
+            <!-- Logout -->
+
+<a href="{% url 'logout' %}" class="menu-item logout">
+    <span class="menu-icon">🚪</span>
+    <span class="menu-text">Logout</span>
+</a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="content-panel">
+
+        <h2 class="panel-title">
+            Dashboard
+        </h2>
+
+
+        <div class="placeholder-card">
+
+            <p>
+                Welcome to your Student Dashboard.
+            </p>
+
+        </div>
+
+    </main>
+
+
+</div>
+
+</body>
+
+</html>

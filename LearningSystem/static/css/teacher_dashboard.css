@@ -1,0 +1,444 @@
+/* =========================================
+   TEACHER DASHBOARD
+   Modern Professional UI
+   ========================================= */
+
+/* ---------- Global ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.main-header {
+    height: 75px;
+    background: linear-gradient(135deg, #172554, #1e3a8a);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+/* Logo */
+
+.logo-title {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* Header Right */
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.profile-container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+}
+
+
+/* User Details */
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.welcome-text {
+    font-size: 14px;
+    color: #dbeafe;
+}
+
+.welcome-text strong {
+    color: white;
+    font-size: 15px;
+}
+
+.instructor-id {
+    font-size: 12px;
+    color: #bfdbfe;
+}
+
+
+/* =========================================
+   AVATAR
+   ========================================= */
+
+.avatar-circle {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #60a5fa, #818cf8);
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+
+/* User Head */
+
+.user-icon-head {
+    width: 12px;
+    height: 12px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    position: absolute;
+    top: 8px;
+}
+
+
+/* User Body */
+
+.user-icon-body {
+    width: 23px;
+    height: 13px;
+
+    background: white;
+
+    border-radius: 15px 15px 8px 8px;
+
+    position: absolute;
+    bottom: 6px;
+}
+
+
+/* Dropdown Arrow */
+
+.dropdown-arrow {
+    width: 8px;
+    height: 8px;
+
+    border-right: 2px solid white;
+    border-bottom: 2px solid white;
+
+    transform: rotate(45deg);
+
+    margin-left: 4px;
+    margin-top: -4px;
+}
+
+
+/* =========================================
+   MAIN DASHBOARD
+   ========================================= */
+
+.dashboard-container {
+    display: flex;
+    min-height: calc(100vh - 75px);
+}
+
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+.sidebar {
+    width: 265px;
+
+    background: #0f172a;
+
+    padding: 28px 16px;
+
+    box-shadow: 4px 0 15px rgba(15, 23, 42, 0.08);
+}
+
+
+/* Navigation */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+
+/* Menu Items */
+
+.menu-item {
+    text-decoration: none;
+    color: #cbd5e1;
+
+    display: flex;
+    align-items: center;
+
+    padding: 13px 16px;
+
+    border-radius: 10px;
+
+    transition: all 0.25s ease;
+
+    position: relative;
+}
+
+
+/* Icons */
+
+.menu-icon {
+    width: 34px;
+
+    font-size: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 10px;
+}
+
+
+/* Text */
+
+.menu-text {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* Hover */
+
+.menu-item:hover {
+    background: #1e293b;
+    color: white;
+
+    transform: translateX(4px);
+}
+
+
+/* Active Button */
+
+.active-btn {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #4f46e5
+    );
+
+    color: white;
+
+    box-shadow:
+        0 6px 15px rgba(37, 99, 235, 0.25);
+}
+
+
+/* Active Hover */
+
+.active-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #1d4ed8,
+        #4338ca
+    );
+
+    transform: translateX(4px);
+}
+
+
+/* Divider */
+
+.sidebar-divider {
+    height: 1px;
+
+    background: #334155;
+
+    margin: 18px 8px;
+}
+
+
+/* =========================================
+   CONTENT PANEL
+   ========================================= */
+
+.content-panel {
+    flex: 1;
+
+    padding: 40px;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(99, 102, 241, 0.08),
+            transparent 30%
+        ),
+        #f8fafc;
+}
+
+
+/* Dashboard Title */
+
+.panel-title {
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #0f172a;
+
+    margin-bottom: 25px;
+
+    position: relative;
+}
+
+
+/* Small line under title */
+
+.panel-title::after {
+    content: "";
+
+    display: block;
+
+    width: 45px;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    border-radius: 5px;
+
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   PLACEHOLDER CARD
+   ========================================= */
+
+.placeholder-card {
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 35px;
+
+    max-width: 900px;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.06);
+
+    transition: all 0.3s ease;
+}
+
+
+.placeholder-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(15, 23, 42, 0.1);
+}
+
+
+.placeholder-card p {
+    color: #64748b;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .content-panel {
+        padding: 30px;
+    }
+
+    .logo-title {
+        font-size: 17px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .main-header {
+        padding: 0 18px;
+    }
+
+    .user-details {
+        display: none;
+    }
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .menu-item {
+        min-width: 150px;
+    }
+
+    .sidebar-divider {
+        display: none;
+    }
+
+    .content-panel {
+        padding: 25px 18px;
+    }
+
+    .panel-title {
+        font-size: 24px;
+    }
+
+}
